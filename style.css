@@ -1,0 +1,458 @@
+/* ==========================================================================
+   VARIÁVEIS DE DESIGN E TEMA (KN TECH PREMIUM)
+   ========================================================================== */
+:root {
+    --primary: #00ff88; /* Verde Neon */
+    --primary-glow: rgba(0, 255, 136, 0.3);
+    --secondary: #00d4ff; /* Azul Secundário */
+    --bg-dark: #020305; /* Fundo Ultra Escuro */
+    --glass: rgba(0, 20, 10, 0.2); /* Vidro fumê escuro */
+    --glass-border: rgba(255, 255, 255, 0.05);
+    
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+    
+    --font-main: 'Inter', sans-serif;
+    --font-title: 'Orbitron', sans-serif;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Harmonização */
+    --border-radius-sm: 12px;
+    --border-radius-md: 20px;
+    --border-radius-lg: 40px;
+    --container-padding: 25px;
+}
+
+/* ==========================================================================
+   RESET & FUNDO ATMOSFÉRICO
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+    outline: none;
+}
+
+body {
+    background: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.02) 0%, transparent 30%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   splash SCREEN (ANIMAÇÃO DE ENTRADA)
+   ========================================================================== */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 1s ease, visibility 1s;
+}
+
+#splash-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.splash-logo {
+    width: 150px; /* Tamanho da logo na animação */
+    filter: drop-shadow(0 0 20px var(--primary-glow));
+    animation: logoSplash 2.5s ease-in-out forwards;
+}
+
+@keyframes logoSplash {
+    0% { transform: scale(0.5); opacity: 0; filter: blur(10px); }
+    30% { transform: scale(1.1); opacity: 1; filter: blur(0px); }
+    70% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; filter: blur(10px); }
+}
+
+/* ==========================================================================
+   HEADER FUTURISTA (Sticky & Blur)
+   ========================================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+    position: sticky;
+    top: 0;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* CORREÇÃO: Tamanho proporcional da Logo no Header */
+.logo {
+    height: 40px; /* Altura fixa e proporcional */
+    width: auto;
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.header h1 {
+    font-family: var(--font-title);
+    letter-spacing: 3px;
+    font-size: 1.1rem;
+}
+
+.header h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+.user-info {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.user-info strong { color: #fff; }
+
+/* ==========================================================================
+   GRID PRINCIPAL HARMONIZADO
+   ========================================================================== */
+.main-container {
+    display: grid;
+    grid-template-columns: 300px 1fr 320px;
+    gap: 25px;
+    padding: 30px 5%;
+    flex: 1;
+    max-width: 1800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Responsividade do Grid */
+@media (max-width: 1300px) {
+    .main-container { grid-template-columns: 280px 1fr; }
+    .extra-features { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1000px) {
+    .main-container { grid-template-columns: 1fr; padding: 20px; }
+    .sidebar, .extra-features { order: 2; }
+    .player-section { order: 1; }
+}
+
+/* ==========================================================================
+   ESTILO DAS CAIXAS (FUTURISTA COM BORDA CORRENDO)
+   ========================================================================== */
+.sidebar, .youtube-box, .stats-card, .player-card {
+    background: var(--glass);
+    border-radius: var(--border-radius-md);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    padding: var(--container-padding);
+}
+
+/* Efeito de Borda Correndo (::before e ::after) */
+.sidebar::before, .youtube-box::before, .stats-card::before, .player-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(transparent, transparent, transparent, var(--primary));
+    animation: rotateBorder 6s linear infinite; z-index: 1;
+}
+
+.sidebar::after, .youtube-box::after, .stats-card::after, .player-card::after {
+    content: ''; position: absolute; inset: 2px; background: #080a10;
+    border-radius: calc(var(--border-radius-md) - 2px); z-index: 2;
+}
+
+/* Player Card com raio maior e fundo diferente */
+.player-card { border-radius: var(--border-radius-lg); }
+.player-card::after { 
+    border-radius: calc(var(--border-radius-lg) - 2px); 
+    background: radial-gradient(circle at 50% 30%, #0d1117 0%, #050608 100%);
+}
+
+/* Garante que o conteúdo fique acima dos efeitos de borda */
+.sidebar > *, .youtube-box > *, .stats-card > *, .player-card > * { position: relative; z-index: 3; }
+
+@keyframes rotateBorder {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   PLAYLIST & SIDEBARS
+   ========================================================================== */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+#playlist {
+    list-style: none;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+#playlist li {
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#playlist li:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateX(5px);
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   PLAYER CARD CENTRAL (PERFEITA HARMONIA)
+   ========================================================================== */
+.player-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 50px;
+    text-align: center;
+}
+
+/* CORREÇÃO: Capa com Proporção e EFEITO PULSAR ATRÁS */
+.cover-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 10; /* Acima do Glow */
+    border: 2px solid rgba(255,255,255,0.05);
+}
+
+/* O EFEITO DE PULSAR ATRÁS DA CAPA (Glow) */
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%; /* Ligeiramente menor que a capa para o efeito ficar concentrado atrás */
+    height: 90%;
+    background: var(--primary);
+    transform: translate(-50%, -50%);
+    filter: blur(60px); /* Blur forte para o efeito difuso */
+    opacity: 0; /* Invisível por padrão */
+    z-index: 5; /* Atrás da Capa (z-index 10) */
+    transition: opacity 1s ease, transform 1s ease;
+    border-radius: 50%; /* Glow arredondado fica melhor */
+}
+
+/* Ativado quando a música está tocando (via JS) */
+.playing .glow-effect {
+    opacity: 0.3;
+    animation: pulseCapaGlow Atrás 3s infinite alternate;
+}
+
+@keyframes pulseCapaGlow Atrás {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; filter: blur(60px); }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; filter: blur(80px); }
+}
+
+/* Informações e Controles */
+.track-info h2 {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-info p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 35px;
+}
+
+/* Barra de Progresso Futurista */
+.progress-container {
+    background: rgba(255, 255, 255, 0.05);
+    height: 6px;
+    border-radius: 10px;
+    margin: 25px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    width: 0%;
+    position: relative;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+/* Painel de Controles Harmonizado */
+.main-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.main-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.main-controls button:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Estado Ativo (Shuffle/Repeat) Acesos */
+.main-controls button.active {
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+.main-controls button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primary);
+}
+
+.play-main {
+    width: 75px;
+    height: 75px;
+    background: var(--primary) !important;
+    color: #000 !important;
+    border-radius: 50%;
+    font-size: 1.5rem !important;
+    box-shadow: 0 0 30px var(--primary-glow);
+}
+
+.play-main:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 45px var(--primary-glow);
+}
+
+/* ==========================================================================
+   YOUTUBE & STATUS
+   ========================================================================= */
+.extra-features {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.youtube-box, .stats-card { height: fit-content; }
+
+.input-group input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    border-radius: var(--border-radius-sm);
+    color: #fff;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.8rem;
+}
+
+.stat-item:last-child { border-bottom: none; }
+
+.online {
+    color: var(--primary);
+    font-weight: bold;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* ==========================================================================
+   SCROLLBAR & FOOTER
+   ========================================================================= */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+.footer-minimal {
+    padding: 30px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--glass-border);
+    margin-top: auto;
+}

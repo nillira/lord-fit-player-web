@@ -1,0 +1,371 @@
+/* ==========================================================================
+   PALETA DE CORES E VARIÁVEIS (Premium Dark Mode)
+   ========================================================================== */
+:root {
+    --primary: #00ff88;
+    --primary-glow: rgba(0, 255, 136, 0.4);
+    --bg-dark: #020202;
+    --bg-gradient: radial-gradient(circle at 50% -20%, #002e1a 0%, #020202 80%);
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-dim: #b3b3b3;
+    --font-main: 'Inter', sans-serif;
+    --font-title: 'Orbitron', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   RESET E ESTRUTURA BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HEADER (Glassmorphism)
+   ========================================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 42px;
+    filter: drop-shadow(0 0 10px var(--primary));
+}
+
+.header h1 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+}
+
+.header h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+.main-container {
+    display: grid;
+    grid-template-columns: 300px 1fr 320px;
+    gap: 20px;
+    padding: 25px;
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* SIDEBARS REUTILIZÁVEIS */
+.sidebar, .extra-features {
+    background: var(--glass);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   PLAYER CENTRAL (O Coração do App)
+   ========================================================================== */
+.player-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 40px;
+    padding: 45px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    position: relative;
+    transition: var(--transition);
+}
+
+.player-card.playing {
+    border-color: rgba(0, 255, 136, 0.2);
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.05);
+}
+
+/* Capa e Efeito de Brilho */
+.cover-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 35px;
+}
+
+#cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.glow-effect {
+    position: absolute;
+    top: 10%; left: 10%; width: 80%; height: 80%;
+    background: var(--primary);
+    filter: blur(60px);
+    opacity: 0.15;
+    z-index: 1;
+    transition: opacity 0.5s;
+}
+
+.playing .glow-effect {
+    opacity: 0.4;
+    animation: pulseGlow 3s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { transform: scale(1); opacity: 0.3; }
+    to { transform: scale(1.2); opacity: 0.5; }
+}
+
+/* Info da Música */
+.track-info h2 {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   CONTROLES E BARRAS
+   ========================================================================== */
+.progress-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+.progress-container {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    box-shadow: 0 0 12px var(--primary);
+    position: relative;
+}
+
+/* Botões de Controle */
+.main-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.main-controls button {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.main-controls button:hover {
+    color: var(--text-main);
+    background: rgba(255,255,255,0.05);
+}
+
+/* CORREÇÃO DO BUG: Estilo para botão ATIVADO */
+.main-controls button.active {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary-glow);
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.play-main {
+    width: 70px !important;
+    height: 70px !important;
+    background: var(--primary) !important;
+    color: #000 !important;
+    font-size: 1.6rem !important;
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+
+.play-main:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px var(--primary-glow);
+}
+
+/* ==========================================================================
+   YOUTUBE E PLAYLIST
+   ========================================================================== */
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    padding: 12px 15px;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    font-size: 0.85rem;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+}
+
+.input-group button {
+    background: var(--primary);
+    border: none;
+    width: 45px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#playlist {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 450px;
+    padding-right: 5px;
+}
+
+#playlist li {
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+}
+
+#playlist li:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--primary);
+    border-color: var(--glass-border);
+}
+
+/* ==========================================================================
+   SISTEMA E FOOTER
+   ========================================================================== */
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 5px 0;
+}
+
+.online-tag {
+    color: var(--primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+
+.footer-minimal {
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+/* Scrollbar Customizada */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    .sidebar, .extra-features { order: 2; }
+    .player-section { order: 1; padding: 20px 0; }
+}

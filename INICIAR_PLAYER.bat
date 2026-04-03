@@ -4,7 +4,7 @@ mode con: cols=65 lines=12
 color 0A
 
 :: Configurações de Caminho
-set "PROJECT_PATH=C:\Users\lira\lord-fit-player"
+set "PROJECT_PATH=C:\Users\"Nome de usuario"\lord-fit-player"
 set "BRAVE_EXE=%ProgramFiles%\BraveSoftware\Brave-Browser\Application\brave.exe"
 
 :: Se o Brave não estiver na pasta de Programas, tenta na pasta x86 ou LocalData
